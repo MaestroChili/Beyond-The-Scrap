@@ -8962,8 +8962,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 45c68831007694a51928c2c7332e8dcd, type: 2}
+  m_sharedMaterial: {fileID: 8336317107302187138, guid: 45c68831007694a51928c2c7332e8dcd, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9060,7 +9060,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: 8336317107302187138, guid: 45c68831007694a51928c2c7332e8dcd, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -13639,8 +13639,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Press E to Talk
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 45c68831007694a51928c2c7332e8dcd, type: 2}
+  m_sharedMaterial: {fileID: 8336317107302187138, guid: 45c68831007694a51928c2c7332e8dcd, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -57236,7 +57236,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: The Gate can be openned in another way.
+  m_text: The Gate can be opened in another way.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 45c68831007694a51928c2c7332e8dcd, type: 2}
   m_sharedMaterial: {fileID: 2140032, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}
@@ -71555,6 +71555,7 @@ Transform:
   - {fileID: 1394415788}
   - {fileID: 1973033094}
   - {fileID: 1849000099}
+  - {fileID: 1890438619}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1542537254
@@ -91888,7 +91889,7 @@ Transform:
   m_GameObject: {fileID: 1890438618}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 34.009468, y: -2.41397, z: 0}
+  m_LocalPosition: {x: 13.900919, y: -2.48425, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -91900,7 +91901,7 @@ Transform:
   - {fileID: 1889317784}
   - {fileID: 1148449447}
   - {fileID: 255412729}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1541646005}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1890902341
 PrefabInstance:
@@ -102835,7 +102836,6 @@ SceneRoots:
   - {fileID: 1785554248}
   - {fileID: 502267997}
   - {fileID: 1541646005}
-  - {fileID: 1890438619}
   - {fileID: 286550836}
   - {fileID: 1449507039}
   - {fileID: 1735974286}
