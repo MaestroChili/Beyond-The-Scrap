@@ -133,21 +133,26 @@ public class DialogueManager : MonoBehaviour
                         id = wantedId;
                     }
 
+                    currentSpeakers = new string[] { "Crank", "Crank", "Crank", "Crank" };
+
                     switch (id)
                     {
                         case 1:
                             // Load text for ID 1
                             Debug.Log("got id 1");
+                            currentDialogue = partDialogue;
                             break;
 
                         case 2:
                             // Load text for ID 2
                             Debug.Log("got id 2");
+                            currentDialogue = partDialogue;
                             break;
 
                         case 3:
                             // Load text for ID 3
                             Debug.Log("got id 3");
+                            currentDialogue = partDialogue;
                             break;
                     }
                 }
