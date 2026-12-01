@@ -15067,7 +15067,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4391578229729587507, guid: d1de94b10ece2c310a11de5fe2ff0ec4, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 99.99983
+      value: 99.99993
       objectReference: {fileID: 0}
     - target: {fileID: 4740580075694384296, guid: d1de94b10ece2c310a11de5fe2ff0ec4, type: 3}
       propertyPath: m_Spacing.x
@@ -39461,7 +39461,7 @@ MonoBehaviour:
   speakerText: {fileID: 1483122568}
   dialogueText: {fileID: 1437182651}
   typingSpeed: 0.05
-  Inventory: {fileID: 0}
+  Inventory: {fileID: 1524941688}
 --- !u!4 &858107606
 Transform:
   m_ObjectHideFlags: 0
@@ -48916,11 +48916,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6900373326157668177, guid: 2a5fe25adbf8faf0eb5cadb106fb7136, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.2367973
+      value: -77.06
       objectReference: {fileID: 0}
     - target: {fileID: 6900373326157668177, guid: 2a5fe25adbf8faf0eb5cadb106fb7136, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -4.3601766
+      value: -4.43
       objectReference: {fileID: 0}
     - target: {fileID: 6900373326157668177, guid: 2a5fe25adbf8faf0eb5cadb106fb7136, type: 3}
       propertyPath: m_LocalPosition.z

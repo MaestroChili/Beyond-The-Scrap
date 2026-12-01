@@ -109,6 +109,7 @@ public class DialogueManager : MonoBehaviour
         }
         else
         {
+            currentLine = 0;
             isIntroDialogue = false;
 
             int randomDialogue = Random.Range(0, defaultDialogue.Length);
@@ -140,27 +141,23 @@ public class DialogueManager : MonoBehaviour
                         case 1:
                             // Load text for ID 1
                             Debug.Log("got id 1");
-                            currentDialogue = partDialogue;
+                            StartCustomDialogue("Crank", partDialogue);
                             break;
 
                         case 2:
                             // Load text for ID 2
                             Debug.Log("got id 2");
-                            currentDialogue = partDialogue;
+                            StartCustomDialogue("Crank", partDialogue);
                             break;
 
                         case 3:
                             // Load text for ID 3
                             Debug.Log("got id 3");
-                            currentDialogue = partDialogue;
+                            StartCustomDialogue("Crank", partDialogue);
                             break;
                     }
                 }
             }
-
-
-            currentSpeakers = new string[] { "Crank" };
-
             ShowCurrentLine();
         }
     }
@@ -176,6 +173,7 @@ public class DialogueManager : MonoBehaviour
         currentDialogue = dialogue;
 
         currentSpeakers = new string[dialogue.Length];
+        System.Array.Fill(currentSpeakers, speaker);
 
         for (int i = 0; i < dialogue.Length; i++)
         {
