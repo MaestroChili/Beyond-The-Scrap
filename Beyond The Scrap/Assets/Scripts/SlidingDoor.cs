@@ -1,11 +1,13 @@
+
 using System.Collections;
 using UnityEngine;
 
 public class SlidingDoor : MonoBehaviour
 {
     [SerializeField] private float slideDistance = 2f;
-    [SerializeField] private float slideDuration = 1f;
+    [SerializeField] private float slideDuration = 2f;
     [SerializeField] private Collider2D doorCollider;
+    [SerializeField] private AudioSource audioSource;
 
     private Vector3 closedPosition;
     private bool isOpen = false;
@@ -23,6 +25,12 @@ public class SlidingDoor : MonoBehaviour
         }
 
         isOpen = true;
+
+        if (audioSource != null)
+        {
+            audioSource.Play();
+        }
+
         StartCoroutine(SlideDoor());
     }
 
