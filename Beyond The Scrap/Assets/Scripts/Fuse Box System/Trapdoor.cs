@@ -5,9 +5,14 @@ using UnityEngine;
 public class Trapdoor : MonoBehaviour
 {
     [SerializeField] private float openDuration = 1f;
+    [SerializeField] private AudioSource audioSource;
 
     public void Open()
     {
+        if (audioSource != null)
+        {
+            audioSource.Play();
+        }
         StartCoroutine(OpenTrapdoor());
     }
 

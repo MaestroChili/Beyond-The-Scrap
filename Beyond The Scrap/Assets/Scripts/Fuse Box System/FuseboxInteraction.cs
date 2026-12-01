@@ -8,6 +8,7 @@ public class FuseboxInteraction : MonoBehaviour
     [SerializeField] private Trapdoor trapdoor;
     [SerializeField] private FuseboxPuzzle fuseboxPuzzle;
     private bool playerInRange = false;
+    private RobotController playerController;
 
     void Start()
     {
@@ -36,6 +37,11 @@ public class FuseboxInteraction : MonoBehaviour
 
             fuseboxPopup.SetActive(openPopup);
             interactPrompt.SetActive(!openPopup);
+
+            if (playerController != null)
+            {
+                playerController.movementEnabled = !openPopup;
+            }
         }
     }
 
@@ -43,6 +49,8 @@ public class FuseboxInteraction : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            playerController = other.GetComponentInParent<RobotController>();
+
             playerInRange = true;
             interactPrompt.SetActive(true);
         }
@@ -55,11 +63,16 @@ public class FuseboxInteraction : MonoBehaviour
             playerInRange = false;
             interactPrompt.SetActive(false);
 
+            if (playerController != null)
+            {
+                playerController.movementEnabled = true;
+                playerController = null;
+            }
+
             if (!fuseboxPuzzle.IsCompleted)
             {
                 fuseboxPuzzle.ResetPuzzleState();
             }
-
             fuseboxPopup.SetActive(false);
         }
     }

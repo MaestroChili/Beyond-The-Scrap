@@ -18,7 +18,7 @@ public class RobotController : MonoBehaviour
     public float gravity = 10f;
     public bool hasLeftGround = false;
     public float maxSpeed = 20f;
-    
+    public bool movementEnabled = true;
     // Input thingy
     public InputActions inputActions;
     public float idleTime;
@@ -57,6 +57,12 @@ public class RobotController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // need to lock movement for popups 
+        if (!movementEnabled) {
+            velocity = Vector2.zero;
+            jumpBufferCounter = 0f;
+            return;
+        }
         // Check if Character is on the ground
         // Cast a ray from the center bottom of character 0.0015 units down
         // Only Interacts with Objects in the Ground Layer
@@ -89,6 +95,12 @@ public class RobotController : MonoBehaviour
     }
 
     private void FixedUpdate() {
+        if (!movementEnabled) {
+            velocity = Vector2.zero;
+            anim.SetFloat("speed", 0f);
+            return;
+        }
+
         transform.Translate(velocity * Time.deltaTime);
 
         // Run the update function in the current state
