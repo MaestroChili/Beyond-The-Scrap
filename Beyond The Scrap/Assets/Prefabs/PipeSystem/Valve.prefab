@@ -82,7 +82,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7097569426307162850, guid: b448f6e60fb155521986185edac46be4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -118,6 +118,9 @@ MonoBehaviour:
   turnedOn: 0
   prompt: {fileID: 0}
   triggerDetector: {fileID: 7553055844421756777}
+  audioSource: {fileID: 0}
+  valveOnClip: {fileID: 8300000, guid: 8c0e94d24fde7bda7a36880ca7e5abc1, type: 3}
+  valveOffClip: {fileID: 8300000, guid: 9f26b6abdb8ca70788686a2dc0e1fc11, type: 3}
 --- !u!58 &855551018597502966
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -167,9 +170,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TriggerDetector
   targetTag: Player
+  triggeringRobot: {fileID: 0}
+  triggeringObject: {fileID: 0}
   onTriggerEntered2D:
     m_PersistentCalls:
       m_Calls: []
   onTriggerExited2D:
+    m_PersistentCalls:
+      m_Calls: []
+  onTriggerStay2D:
     m_PersistentCalls:
       m_Calls: []

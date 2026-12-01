@@ -46,7 +46,7 @@ public class RobotController : MonoBehaviour
         inputActions = new InputActions();
 
         anim = GetComponent<Animator>();
-    sr = GetComponent<SpriteRenderer>();
+        sr = GetComponent<SpriteRenderer>();
     }
 
     private void Start()

@@ -12,6 +12,7 @@ public class TimedValve : HeatItem
 
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip valveOnClip;
+    [SerializeField] private AudioClip valveOffClip;
 
     [SerializeField] private TriggerDetector triggerDetector;
 
@@ -34,7 +35,8 @@ public class TimedValve : HeatItem
 
         if (this.heat > maxTemp) {
             HeatOff();
-            turnedOn = false;
+            ToggleValve();
+            audioSource.PlayOneShot(valveOffClip);
             sr.sprite = offSprite;
         }
         ControlTemperature();

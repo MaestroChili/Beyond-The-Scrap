@@ -12,6 +12,11 @@ public class Valve : HeatItem
     [SerializeField]
     private TriggerDetector triggerDetector;
 
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip valveOnClip;
+    [SerializeField] private AudioClip valveOffClip;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -38,6 +43,11 @@ public class Valve : HeatItem
             if (Input.GetKeyDown(KeyCode.E))
             {
                 ToggleValve();
+                if (turnedOn) {
+                    audioSource.PlayOneShot(valveOnClip);
+                } else if (!turnedOn) {
+                    audioSource.PlayOneShot(valveOffClip);
+                }
             }
         }
     }

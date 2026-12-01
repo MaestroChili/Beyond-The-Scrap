@@ -8,6 +8,7 @@ public class MovableObject : MonoBehaviour
 
     private void Start() {
         rb = GetComponent<Rigidbody2D>();
+        prompt.SetActive(false);
     }
 
     void Update()

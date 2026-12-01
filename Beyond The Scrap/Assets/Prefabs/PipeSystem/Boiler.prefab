@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 1987749897881248240}
   m_Layer: 0
   m_Name: Boiler
-  m_TagString: SteamPipe
+  m_TagString: Interactable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -28,8 +28,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3688517999688022539}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -13.576, y: -4.921, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -38.892002, y: 0.80525017, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -82,7 +82,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -4259572515473465067, guid: 5f08a3665c7572f4fa63894680b5cf68, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -106,7 +106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42dc8244d502b374180ee8f12dd67a4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boiler
-  hot: 0
+  hot: 1
   heat: 0
   maxHeat: 100
   heatRate: 10
@@ -131,10 +131,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TriggerDetector
   targetTag: Player
+  triggeringRobot: {fileID: 0}
+  triggeringObject: {fileID: 0}
   onTriggerEntered2D:
     m_PersistentCalls:
       m_Calls: []
   onTriggerExited2D:
+    m_PersistentCalls:
+      m_Calls: []
+  onTriggerStay2D:
     m_PersistentCalls:
       m_Calls: []
 --- !u!58 &1987749897881248240

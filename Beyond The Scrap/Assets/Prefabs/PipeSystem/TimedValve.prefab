@@ -28,7 +28,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8120191899145186841}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -26.95, y: 1.10325, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 1
@@ -180,4 +180,7 @@ MonoBehaviour:
   offSprite: {fileID: -3314466169629180551, guid: 9348b957891975d10b86ebaab36ed43a, type: 3}
   onSprite: {fileID: 7758474041745428924, guid: 9348b957891975d10b86ebaab36ed43a, type: 3}
   maxTemp: 99.9
+  audioSource: {fileID: 0}
+  valveOnClip: {fileID: 0}
+  valveOffClip: {fileID: 0}
   triggerDetector: {fileID: 6687531197257912578}

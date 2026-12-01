@@ -11,6 +11,11 @@ public class Boiler : HeatItem
     [SerializeField]
     private Sprite coldSprite;
 
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip boilerOnClip;
+    [SerializeField] private AudioClip boilerOffClip;
+    [SerializeField] private AudioClip boilerRunningClip;
+
     // [SerializeField] private AudioSource audioSource;
     // [SerializeField] private AudioClip boilerOnClip;
     // [SerializeField] private AudioClip boilerOffClip;
@@ -33,8 +38,10 @@ public class Boiler : HeatItem
                 ToggleHeat();
                 if (this.hot) {
                     sr.sprite = hotSprite;
+                    audioSource.PlayOneShot(boilerOnClip);
                 } else {
                     sr.sprite = coldSprite;
+                    audioSource.PlayOneShot(boilerOffClip);
                 }
             }
         }

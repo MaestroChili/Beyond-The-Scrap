@@ -36,7 +36,6 @@ public class Nozzle : HeatItem
     public void ControlSteam() {
         if (source.heat >= 50f) {
             steamCollider.enabled = true;
-            Debug.Log("nozzle on");
             if (!ps.isPlaying) {
                 ps.Play();
             }
@@ -60,7 +59,7 @@ public class Nozzle : HeatItem
         if (triggerDetector.triggeringRobot != null)
         {
             RobotController robot = triggerDetector.triggeringRobot;
-            robot.velocity += launchDirection * launchForce;
+            robot.velocity = launchDirection * launchForce;
             robot.SwitchState(new Jumping(robot));
         }
     }
