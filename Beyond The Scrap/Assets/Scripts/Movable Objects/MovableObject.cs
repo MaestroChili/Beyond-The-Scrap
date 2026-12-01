@@ -16,7 +16,6 @@ public class MovableObject : MonoBehaviour
         prompt.SetActive(triggerDetector.playerInRange);
 
         if (triggerDetector.playerInRange) {
-            // display the interaction menu
             if (Input.GetKeyDown(KeyCode.E))
             {
                 push();
@@ -28,6 +27,10 @@ public class MovableObject : MonoBehaviour
         //RobotController robot = triggerDetector.triggeringRobot.GetComponent<RobotController>();
         // get the robots facing direction?
         // give the ball horizontal velocity in the direction the robot is facing.
-        Debug.Log("pushed");
+        RobotController robot = triggerDetector.triggeringRobot;
+        if (robot == null) return;
+
+        float direction = robot.sr.flipX ? -1f : 1f;
+        rb.linearVelocity = new Vector2(direction * robot.jumpForce, rb.linearVelocity.y);
     }
 }

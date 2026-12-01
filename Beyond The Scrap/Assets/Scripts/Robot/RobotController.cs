@@ -34,7 +34,7 @@ public class RobotController : MonoBehaviour
     public RobotState currentState;
 
     private Animator anim;
-    private SpriteRenderer sr;
+    public SpriteRenderer sr;
 
 
     private void Awake()
