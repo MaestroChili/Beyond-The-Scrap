@@ -16,7 +16,6 @@ public class MovableObject : MonoBehaviour
         prompt.SetActive(triggerDetector.playerInRange);
 
         if (triggerDetector.playerInRange) {
-            // display the interaction menu
             if (Input.GetKeyDown(KeyCode.E))
             {
                 push();
