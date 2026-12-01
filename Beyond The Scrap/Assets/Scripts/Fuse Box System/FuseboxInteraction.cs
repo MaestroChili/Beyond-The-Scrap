@@ -25,6 +25,7 @@ public class FuseboxInteraction : MonoBehaviour
             {
                 if (fuseboxPuzzle.IsCompleted)
                 {
+                    Debug.Log("open command");
                     trapdoor.Open();
                 }
                 else
