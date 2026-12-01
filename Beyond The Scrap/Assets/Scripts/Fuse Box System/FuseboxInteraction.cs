@@ -48,16 +48,6 @@ public class FuseboxInteraction : MonoBehaviour
         }
     }
 
-    // void OnTriggerExit2D(Collider2D other)
-    // {
-    //     if (other.CompareTag("Player"))
-    //     {
-    //         playerInRange = false;
-    //         interactPrompt.SetActive(false);
-    //         fuseboxPopup.SetActive(false);
-    //     }
-    // }
-
     void OnTriggerExit2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
