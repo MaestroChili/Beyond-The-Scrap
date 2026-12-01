@@ -23,8 +23,7 @@ public class Inventory : MonoBehaviour
     AudioClip dropItemAudio;
 
     [Header("State")]
-    [SerializeField]
-    SerializedDictionary<string, Item> inventory = new();
+    public SerializedDictionary<string, Item> inventory = new();
 
     public void OnTriggerEnter2D(Collider2D other)
     {
@@ -58,5 +57,11 @@ public class Inventory : MonoBehaviour
         inventory.Remove(inventoryId);
         ui.RemoveUIItem(inventoryId);
         audioSource.PlayOneShot(dropItemAudio);
+    }
+
+    public void RemoveItem(string inventoryId)
+    {
+        inventory.Remove(inventoryId);
+        ui.RemoveUIItem(inventoryId);
     }
 }

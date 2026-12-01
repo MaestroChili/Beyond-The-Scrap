@@ -26,6 +26,10 @@ public class DialogueManager : MonoBehaviour
 
     public bool IsTyping() { return isTyping; }
 
+    // Inventory access
+    [SerializeField] private Inventory Inventory;
+    private int[] itemIds = {1, 2, 3};
+
     // INTRO DIALOGUE (CRANK)
     private string[] introSpeakers =
     {
@@ -63,6 +67,14 @@ public class DialogueManager : MonoBehaviour
         "Hm... I'll indulge in your young endeavors...",
         "Now bring me the parts and oil while you're at it...",
         "*mumbles* These damn joints."
+    };
+
+    private string[] partDialogue =
+    {
+        "Oh, you got some parts.",
+        "That should do it.",
+        "I'll put it on the ship. You go get me more.",
+        "Ahh, and don't forget the grease!!"
     };
 
     // DEFAULT DIALOGUE (CRANK)
@@ -105,6 +117,42 @@ public class DialogueManager : MonoBehaviour
             {
                 defaultDialogue[randomDialogue]
             };
+
+            // If an item for the ship exists in the inventory run the dialogue for that item
+            // Will go for the lowest id first
+            foreach (var wantedId in itemIds)
+            {
+                int id = 0;
+                foreach (Item item in Inventory.inventory.Values)
+                {
+                    if (item == null || item.id != wantedId.ToString())
+                        continue; // Skip IDs that aren't in the dictionary
+
+                    if (item != null && item.id == wantedId.ToString())
+                    {
+                        id = wantedId;
+                    }
+
+                    switch (id)
+                    {
+                        case 1:
+                            // Load text for ID 1
+                            Debug.Log("got id 1");
+                            break;
+
+                        case 2:
+                            // Load text for ID 2
+                            Debug.Log("got id 2");
+                            break;
+
+                        case 3:
+                            // Load text for ID 3
+                            Debug.Log("got id 3");
+                            break;
+                    }
+                }
+            }
+
 
             currentSpeakers = new string[] { "Crank" };
 
