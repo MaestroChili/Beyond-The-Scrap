@@ -25,6 +25,8 @@ public class FenceGate : MonoBehaviour
     [SerializeField]
     private GeneratorInteract generator;
 
+    [SerializeField] private AudioSource audioSource;
+
     void Start() {
         selfCollider = GetComponent<Collider2D>();
         sr = GetComponent<SpriteRenderer>();
@@ -38,10 +40,14 @@ public class FenceGate : MonoBehaviour
 
         prompt.SetActive(triggerDetector.playerInRange);
 
-        if (generator.solved)
+        if (generator.solved && isClosed)
         {
             isClosed = false;
             sr.sprite = opennedGate;
+            if (audioSource != null)
+            {
+                audioSource.Play();
+            }
         }
 
         if (triggerDetector.playerInRange && isClosed) {

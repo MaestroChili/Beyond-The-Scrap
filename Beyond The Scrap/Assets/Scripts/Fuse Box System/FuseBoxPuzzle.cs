@@ -10,6 +10,8 @@ public class FuseboxPuzzle : MonoBehaviour
     [SerializeField] private int[] correctOrder = { 1, 2, 3, 4, 5, 6 };
     [SerializeField] private float resetAnimationDuration = 1f;
     [SerializeField] private GameObject completionMessage;
+    [SerializeField] private AudioSource switchAudio;
+    [SerializeField] private AudioSource errorAudio;
     public bool IsCompleted { get; private set; } = false;
     private bool[] isFlipped = new bool[6];
     private int currentStep = 0;
@@ -35,6 +37,11 @@ public class FuseboxPuzzle : MonoBehaviour
         }
 
         switchAnimators[switchIndex].SetTrigger("Flip");
+        if (switchAudio != null)
+        {
+            switchAudio.Play();
+        }
+
         isFlipped[switchIndex] = true;
         switchButtons[switchIndex].interactable = false;
 
@@ -55,6 +62,10 @@ public class FuseboxPuzzle : MonoBehaviour
         }
         else
         {
+            if (errorAudio != null)
+            {
+                errorAudio.Play();
+            }
             StartCoroutine(ResetPuzzle());
         }
     }
