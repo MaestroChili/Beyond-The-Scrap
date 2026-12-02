@@ -124,8 +124,10 @@ public class DialogueManager : MonoBehaviour
             foreach (var wantedId in itemIds)
             {
                 int id = 0;
-                foreach (Item item in Inventory.inventory.Values)
+                foreach (var entry in Inventory.inventory)
                 {
+                    Item item = entry.Value;
+
                     if (item == null || item.id != wantedId.ToString())
                         continue; // Skip IDs that aren't in the dictionary
 
@@ -134,25 +136,26 @@ public class DialogueManager : MonoBehaviour
                         id = wantedId;
                     }
 
-                    currentSpeakers = new string[] { "Crank", "Crank", "Crank", "Crank" };
-
                     switch (id)
                     {
                         case 1:
                             // Load text for ID 1
                             Debug.Log("got id 1");
                             StartCustomDialogue("Crank", partDialogue);
+                            Inventory.RemoveItem(entry.Key);
                             break;
 
                         case 2:
                             // Load text for ID 2
                             Debug.Log("got id 2");
                             StartCustomDialogue("Crank", partDialogue);
+                            Inventory.RemoveItem(entry.Key);
                             break;
 
                         case 3:
                             // Load text for ID 3
                             Debug.Log("got id 3");
+                            Inventory.RemoveItem(entry.Key);
                             StartCustomDialogue("Crank", partDialogue);
                             break;
                     }

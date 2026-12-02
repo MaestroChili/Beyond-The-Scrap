@@ -25,7 +25,7 @@ public abstract class RobotState
         Vector2 moveInput = robot.inputActions.Player.Movement.ReadValue<Vector2>();
         if (moveInput != Vector2.zero) {
             robot.velocity.x = Mathf.MoveTowards(robot.velocity.x, robot.horizontalSpeed * moveInput.x, robot.acceleration);
-        } else {
+        } else if (robot.grounded) {
             robot.velocity.x = Mathf.MoveTowards(robot.velocity.x, 0, robot.deceleration);
         }
     }
