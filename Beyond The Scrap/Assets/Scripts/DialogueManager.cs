@@ -10,6 +10,7 @@ public class DialogueManager : MonoBehaviour
     public TextMeshProUGUI speakerText;
     public TextMeshProUGUI dialogueText;
 
+
     private int currentLine = 0;
     private bool dialogueActive = false;
     private bool introDialogueComplete = false;
@@ -29,6 +30,7 @@ public class DialogueManager : MonoBehaviour
     // Inventory access
     [SerializeField] private Inventory Inventory;
     private int[] itemIds = {1, 2, 3};
+    public ParticleSystem ps;
 
     // INTRO DIALOGUE (CRANK)
     private string[] introSpeakers =
@@ -143,6 +145,7 @@ public class DialogueManager : MonoBehaviour
                             Debug.Log("got id 1");
                             StartCustomDialogue("Crank", partDialogue);
                             Inventory.RemoveItem(entry.Key);
+                            ps.Play();
                             break;
 
                         case 2:
@@ -150,6 +153,7 @@ public class DialogueManager : MonoBehaviour
                             Debug.Log("got id 2");
                             StartCustomDialogue("Crank", partDialogue);
                             Inventory.RemoveItem(entry.Key);
+                            ps.Play();
                             break;
 
                         case 3:
@@ -157,6 +161,7 @@ public class DialogueManager : MonoBehaviour
                             Debug.Log("got id 3");
                             Inventory.RemoveItem(entry.Key);
                             StartCustomDialogue("Crank", partDialogue);
+                            ps.Play();
                             break;
                     }
                 }
