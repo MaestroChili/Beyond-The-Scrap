@@ -11,11 +11,32 @@ public class GeneratorInteract : MonoBehaviour
     [SerializeField] private PipePuzzle puzzle;
     [SerializeField] private ParticleSystem generatorSparks;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip generatorOnSound;
+    [SerializeField] private AudioClip generatorLoopSound;
+    [SerializeField, Range(0f, 1f)] private float volume = 1f;
+    [SerializeField, Range(0f, 1f)] private float loopVolume = 0.4f;
+
     [Header("Settings")]
     [SerializeField] private float closeDelay = 0.8f;
 
+    private AudioSource oneShotSource;
+    private AudioSource loopSource;
     public bool solved = false;
     private bool open;
+
+    private void Awake()
+    {
+        oneShotSource = gameObject.AddComponent<AudioSource>();
+        oneShotSource.playOnAwake = false;
+        oneShotSource.spatialBlend = 0f;
+
+        loopSource = gameObject.AddComponent<AudioSource>();
+        loopSource.playOnAwake = false;
+        loopSource.loop = true;
+        loopSource.spatialBlend = 0f;
+        loopSource.volume = loopVolume;
+    }
 
     private void Start()
     {
@@ -76,5 +97,14 @@ public class GeneratorInteract : MonoBehaviour
         yield return new WaitForSecondsRealtime(closeDelay);
         Close();
         if (generatorSparks != null) generatorSparks.Play();
+
+        if (generatorOnSound != null)
+            oneShotSource.PlayOneShot(generatorOnSound, volume);
+        if (generatorLoopSound != null)
+        {
+            loopSource.clip = generatorLoopSound;
+            loopSource.volume = loopVolume;
+            loopSource.Play();
+        }
     }
 }

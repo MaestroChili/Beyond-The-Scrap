@@ -9,12 +9,16 @@ public class Lever : MonoBehaviour
     [Tooltip("Frames in order from OFF to ON. Two frames works fine.")]
     [SerializeField] private Sprite[] frames;
     [SerializeField] private float frameTime = 0.08f;
+    [Header("Audio")]
+    [SerializeField] private AudioClip flipSound;
+    [SerializeField, Range(0f, 1f)] private float volume = 1f;
 
     [Header("Events")]
     [Tooltip("Hook SlidingDoor.OpenDoor up here.")]
     public UnityEvent onActivated;
 
     private SpriteRenderer sr;
+    private AudioSource audioSource;
     private bool activated;
 
     private void Awake()
@@ -22,12 +26,18 @@ public class Lever : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
         if (frames != null && frames.Length > 0)
             sr.sprite = frames[0];
+
+        audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource.playOnAwake = false;
+        audioSource.spatialBlend = 0f;
     }
 
     public void Activate()
     {
         if (activated) return;
         activated = true;
+        if (flipSound != null)
+            audioSource.PlayOneShot(flipSound, volume);
         StartCoroutine(FlipRoutine());
     }
 
