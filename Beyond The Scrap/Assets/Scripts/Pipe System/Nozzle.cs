@@ -12,12 +12,21 @@ public class Nozzle : HeatItem
 
     [SerializeField] private TriggerDetector triggerDetector;
 
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private float maxVolume = 1f;
+    [SerializeField] private float fadeSpeed = 5f;
+
 
     void Start() {
         sr = GetComponent<SpriteRenderer>();
         baseColor = sr.color;
         steamCollider = GetComponentInChildren<Collider2D>();
         steamCollider.enabled = false;
+
+        if (audioSource != null)
+        {
+            audioSource.volume = 0f;
+        }
     }
 
     // Update is called once per frame
@@ -39,10 +48,36 @@ public class Nozzle : HeatItem
             if (!ps.isPlaying) {
                 ps.Play();
             }
+            if (audioSource != null)
+            {
+                if (!audioSource.isPlaying)
+                {
+                    audioSource.Play();
+                }
+
+                audioSource.volume = Mathf.MoveTowards(
+                    audioSource.volume,
+                    maxVolume,
+                    fadeSpeed * Time.deltaTime
+                );
+            }
         } else {
             steamCollider.enabled = false;
             if (ps.isPlaying) {
                 ps.Stop();
+            }
+            if (audioSource != null && audioSource.isPlaying)
+            {
+                audioSource.volume = Mathf.MoveTowards(
+                    audioSource.volume,
+                    0f,
+                    fadeSpeed * Time.deltaTime
+                );
+
+                if (audioSource.volume <= 0.001f)
+                {
+                    audioSource.Stop();
+                }
             }
         }
     }

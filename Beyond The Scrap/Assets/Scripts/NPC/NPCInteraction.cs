@@ -19,6 +19,8 @@ public class NPCInteraction : MonoBehaviour
 
     public string npcName = "NPC";
 
+    public AudioSource audioSource;
+
     public string[] npcDialogue =
     {
         "If you want me to move then yer gonna have to make me!"
@@ -139,6 +141,8 @@ public class NPCInteraction : MonoBehaviour
     private IEnumerator RunAway()
     {
         runningAway = true;
+
+        audioSource.Play();
 
         Camera mainCamera = Camera.main;
 
