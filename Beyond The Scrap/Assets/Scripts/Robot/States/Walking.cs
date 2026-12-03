@@ -11,7 +11,7 @@ public class Walking : RobotState
     }
 
     public override void OnStateEnter() {
-        Debug.Log("Entered Walking State");
+        robot.audioSource.Play();
     }
 
     public override void Update() {
@@ -23,6 +23,6 @@ public class Walking : RobotState
     }
 
     public override void OnStateExit() {
-        Debug.Log("Exited Walking State");
+        robot.audioSource.Stop();
     }
 }

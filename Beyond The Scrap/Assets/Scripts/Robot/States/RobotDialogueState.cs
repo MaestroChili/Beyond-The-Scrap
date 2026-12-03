@@ -8,8 +8,6 @@ public class RobotDialogueState : RobotState
 
     public override void OnStateEnter()
     {
-        Debug.Log("Entered Dialogue State");
-
         // Stop all movement
         robot.velocity = Vector2.zero;
     }
@@ -22,6 +20,5 @@ public class RobotDialogueState : RobotState
 
     public override void OnStateExit()
     {
-        Debug.Log("Exited Dialogue State");
     }
 }

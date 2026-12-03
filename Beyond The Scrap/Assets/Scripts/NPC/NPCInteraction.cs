@@ -148,7 +148,6 @@ public class NPCInteraction : MonoBehaviour
 
         if (mainCamera == null)
         {
-            Debug.LogError("Main Camera not found!");
             runningAway = false;
             yield break;
         }

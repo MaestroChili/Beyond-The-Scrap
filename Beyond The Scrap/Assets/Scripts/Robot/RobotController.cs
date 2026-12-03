@@ -36,6 +36,8 @@ public class RobotController : MonoBehaviour
     private Animator anim;
     public SpriteRenderer sr;
 
+    public AudioSource audioSource;
+
 
     private void Awake()
     {

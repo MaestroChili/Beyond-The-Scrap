@@ -9,7 +9,6 @@ public class Falling : RobotState
     }
 
     public override void OnStateEnter() {
-        Debug.Log("Entered Falling State");
     }
 
     public override void Update() {
@@ -25,6 +24,5 @@ public class Falling : RobotState
     }
 
     public override void OnStateExit() {
-        Debug.Log("Exited Falling State");
     }
 }

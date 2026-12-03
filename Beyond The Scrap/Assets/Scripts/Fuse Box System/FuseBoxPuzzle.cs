@@ -45,9 +45,9 @@ public class FuseboxPuzzle : MonoBehaviour
         isFlipped[switchIndex] = true;
         switchButtons[switchIndex].interactable = false;
 
-        Debug.Log("Pressed switch: " + (switchIndex + 1) +
-          " | Current step: " + currentStep +
-          " | Expected switch: " + correctOrder[currentStep]);
+        // Debug.Log("Pressed switch: " + (switchIndex + 1) +
+        //   " | Current step: " + currentStep +
+        //   " | Expected switch: " + correctOrder[currentStep]);
 
         if (switchIndex == correctOrder[currentStep] - 1)
         {
@@ -57,7 +57,7 @@ public class FuseboxPuzzle : MonoBehaviour
             {
                 IsCompleted = true;
                 completionMessage.SetActive(true);
-                Debug.Log("Fusebox puzzle completed!");
+                // Debug.Log("Fusebox puzzle completed!");
             }
         }
         else

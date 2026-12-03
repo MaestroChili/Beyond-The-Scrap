@@ -9,7 +9,6 @@ public class Idle : RobotState
     }
 
     public override void OnStateEnter() {
-        Debug.Log("Entered Idle State");
     }
 
     public override void Update() {
@@ -21,6 +20,5 @@ public class Idle : RobotState
     }
 
     public override void OnStateExit() {
-        Debug.Log("Exited Idle State");
     }
 }

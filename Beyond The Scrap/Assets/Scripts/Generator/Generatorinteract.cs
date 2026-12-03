@@ -15,7 +15,7 @@ public class GeneratorInteract : MonoBehaviour
     [SerializeField] private AudioClip generatorOnSound;
     [SerializeField] private AudioClip generatorLoopSound;
     [SerializeField, Range(0f, 1f)] private float volume = 1f;
-    [SerializeField, Range(0f, 1f)] private float loopVolume = 0.4f;
+    [SerializeField, Range(0f, 1f)] private float loopVolume = 0.7f;
 
     [Header("Settings")]
     [SerializeField] private float closeDelay = 0.8f;
@@ -29,12 +29,13 @@ public class GeneratorInteract : MonoBehaviour
     {
         oneShotSource = gameObject.AddComponent<AudioSource>();
         oneShotSource.playOnAwake = false;
-        oneShotSource.spatialBlend = 0f;
+        oneShotSource.spatialBlend = 1f;
+        oneShotSource.volume = loopVolume;
 
         loopSource = gameObject.AddComponent<AudioSource>();
         loopSource.playOnAwake = false;
         loopSource.loop = true;
-        loopSource.spatialBlend = 0f;
+        loopSource.spatialBlend = 1f;
         loopSource.volume = loopVolume;
     }
 

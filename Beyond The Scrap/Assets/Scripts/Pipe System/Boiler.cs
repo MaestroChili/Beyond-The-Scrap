@@ -12,13 +12,8 @@ public class Boiler : HeatItem
     private Sprite coldSprite;
 
     [SerializeField] private AudioSource audioSource;
-    [SerializeField] private AudioClip boilerOnClip;
     [SerializeField] private AudioClip boilerOffClip;
     [SerializeField] private AudioClip boilerRunningClip;
-
-    // [SerializeField] private AudioSource audioSource;
-    // [SerializeField] private AudioClip boilerOnClip;
-    // [SerializeField] private AudioClip boilerOffClip;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -38,9 +33,10 @@ public class Boiler : HeatItem
                 ToggleHeat();
                 if (this.hot) {
                     sr.sprite = hotSprite;
-                    audioSource.PlayOneShot(boilerOnClip);
+                    audioSource.Play();
                 } else {
                     sr.sprite = coldSprite;
+                    audioSource.Stop();
                     audioSource.PlayOneShot(boilerOffClip);
                 }
             }

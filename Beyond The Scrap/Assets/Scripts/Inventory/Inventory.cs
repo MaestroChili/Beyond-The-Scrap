@@ -27,7 +27,6 @@ public class Inventory : MonoBehaviour
 
     public void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log("item");
         if (other.CompareTag("DroppedItem"))
         {
             var droppedItem = other.GetComponent<DroppedItem>();

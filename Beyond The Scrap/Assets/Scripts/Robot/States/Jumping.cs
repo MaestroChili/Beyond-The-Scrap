@@ -10,7 +10,6 @@ public class Jumping : RobotState
     }
 
     public override void OnStateEnter() {
-        Debug.Log("Entered Jumping State");
     }
 
     public override void Update() {
@@ -27,6 +26,5 @@ public class Jumping : RobotState
     }
 
     public override void OnStateExit() {
-        Debug.Log("Exited Jumping State");
     }
 }
