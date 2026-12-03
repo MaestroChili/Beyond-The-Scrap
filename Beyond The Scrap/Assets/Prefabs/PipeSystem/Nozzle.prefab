@@ -189,8 +189,9 @@ MonoBehaviour:
   launchForce: 20
   triggerDetector: {fileID: 0}
   audioSource: {fileID: 1012558482777843380}
+  launchSfx: {fileID: 8300000, guid: 7f53f07018406c14693631fec9e11da3, type: 3}
   maxVolume: 0.5
-  fadeSpeed: 2.5
+  fadeSpeed: 2
 --- !u!82 &1012558482777843380
 AudioSource:
   m_ObjectHideFlags: 0

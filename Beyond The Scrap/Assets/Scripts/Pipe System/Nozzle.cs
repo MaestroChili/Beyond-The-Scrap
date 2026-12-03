@@ -13,6 +13,7 @@ public class Nozzle : HeatItem
     [SerializeField] private TriggerDetector triggerDetector;
 
     [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip launchSfx;
     [SerializeField] private float maxVolume = 1f;
     [SerializeField] private float fadeSpeed = 5f;
 
@@ -97,5 +98,6 @@ public class Nozzle : HeatItem
             robot.velocity = launchDirection * launchForce;
             robot.SwitchState(new Jumping(robot));
         }
+        audioSource.PlayOneShot(launchSfx);
     }
 }
