@@ -26,6 +26,7 @@ public class FenceGate : MonoBehaviour
     private GeneratorInteract generator;
 
     [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip lockedGateClip;
 
     void Start() {
         selfCollider = GetComponent<Collider2D>();
@@ -56,6 +57,7 @@ public class FenceGate : MonoBehaviour
                 // display a message to the player saying that this door can be openned in another way
                 selfCollider.enabled = false;
                 ShowLockedMessage();
+                audioSource.PlayOneShot(lockedGateClip);
             }
         }
     }
