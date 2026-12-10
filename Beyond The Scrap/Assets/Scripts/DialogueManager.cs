@@ -30,9 +30,16 @@ public class DialogueManager : MonoBehaviour
     // Inventory access
     [SerializeField] private Inventory Inventory;
     private int[] itemIds = {1, 2, 3};
+    private int items = 0;
     public ParticleSystem ps;
+    [SerializeField] private SpriteRenderer sr1;
+    [SerializeField] private SpriteRenderer sr2;
+    [SerializeField] private SpriteRenderer sr3;
+
+
     public AudioSource audioSource;
     [SerializeField] private AudioClip gongSoundClip;
+    [SerializeField] private AudioClip dialogueSoundClip;
 
     // INTRO DIALOGUE (CRANK)
     private string[] introSpeakers =
@@ -138,6 +145,7 @@ public class DialogueManager : MonoBehaviour
                     if (item != null && item.id == wantedId.ToString())
                     {
                         id = wantedId;
+                        items += 1;
                     }
 
                     switch (id)
@@ -265,6 +273,16 @@ public class DialogueManager : MonoBehaviour
         if (currentDialogue == partDialogue) {
             ps.Play();
             audioSource.PlayOneShot(gongSoundClip);
+            if (items == 1)
+            {
+                sr1.color = new Color(1f, 0.84f, 0f, 1f);
+            } else if (items == 2)
+            {
+                sr2.color = new Color(1f, 0.84f, 0f, 1f);
+            } else if (items == 3) 
+            {
+                sr3.color = new Color(1f, 0.84f, 0f, 1f);
+            }
         }
     }
 
@@ -284,7 +302,7 @@ public class DialogueManager : MonoBehaviour
         {
             dialogueText.text += letter;
             audioSource.pitch = Random.Range(0.92f, 1.08f);
-            audioSource.Play();
+            audioSource.PlayOneShot(dialogueSoundClip);
             yield return new WaitForSeconds(typingSpeed);
         }
 
