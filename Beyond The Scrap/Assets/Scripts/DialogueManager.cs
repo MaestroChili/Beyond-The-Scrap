@@ -32,6 +32,7 @@ public class DialogueManager : MonoBehaviour
     private int[] itemIds = {1, 2, 3};
     public ParticleSystem ps;
     public AudioSource audioSource;
+    [SerializeField] private AudioClip gongSoundClip;
 
     // INTRO DIALOGUE (CRANK)
     private string[] introSpeakers =
@@ -263,7 +264,7 @@ public class DialogueManager : MonoBehaviour
         dialoguePanel.SetActive(false);
         if (currentDialogue == partDialogue) {
             ps.Play();
-            audioSource.Play();
+            audioSource.PlayOneShot(gongSoundClip);
         }
     }
 
@@ -282,6 +283,8 @@ public class DialogueManager : MonoBehaviour
         foreach (char letter in sentence)
         {
             dialogueText.text += letter;
+            audioSource.pitch = Random.Range(0.92f, 1.08f);
+            audioSource.Play();
             yield return new WaitForSeconds(typingSpeed);
         }
 

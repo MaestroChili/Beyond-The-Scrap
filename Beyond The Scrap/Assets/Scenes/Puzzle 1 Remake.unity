@@ -15189,7 +15189,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4391578229729587507, guid: d1de94b10ece2c310a11de5fe2ff0ec4, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 99.99998
+      value: 99.99917
       objectReference: {fileID: 0}
     - target: {fileID: 4740580075694384296, guid: d1de94b10ece2c310a11de5fe2ff0ec4, type: 3}
       propertyPath: m_Spacing.x
@@ -40161,6 +40161,7 @@ MonoBehaviour:
   Inventory: {fileID: 1524941688}
   ps: {fileID: 1500678249}
   audioSource: {fileID: 1747758566}
+  gongSoundClip: {fileID: 8300000, guid: bd591d64ed63692eeb466a0b91cc7f5c, type: 3}
 --- !u!4 &858107606
 Transform:
   m_ObjectHideFlags: 0
@@ -82388,6 +82389,7 @@ MonoBehaviour:
   Inventory: {fileID: 0}
   ps: {fileID: 0}
   audioSource: {fileID: 0}
+  gongSoundClip: {fileID: 0}
 --- !u!4 &1629987060
 Transform:
   m_ObjectHideFlags: 0
@@ -93708,7 +93710,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: bd591d64ed63692eeb466a0b91cc7f5c, type: 3}
+  m_Resource: {fileID: 8300000, guid: 1291ced91ef262ae386adae2f7653281, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.6
   m_Pitch: 1
